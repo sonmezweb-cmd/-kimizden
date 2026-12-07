@@ -27,7 +27,7 @@ bad = sum(1 for r in rows if r['result'] != 'Geçti')
 L = []
 L.append('# Test Raporu — İkimizden 1.0.0\n')
 L.append('Tarih: %s (UTC)  \n' % datetime.datetime.now(datetime.UTC).strftime('%Y-%m-%d %H:%M'))
-L.append('Ortam: PHP 8.3.6 (mod_php), **Apache 2.4.58** (`.htaccess`, `AllowOverride All` — cPanel benzeri), MariaDB 10.11.14, Playwright + Chromium (başsız). Kurulum ZIP'i ayrıca hem ana dizin hem `/ikimizden` alt dizin yerleşiminde Apache üzerinde kurulup denendi. Kurulum her çalıştırmada **boş veritabanından** sihirbaz HTTP üzerinden çalıştırılarak yapıldı (`tests/run_clean.sh`).\n')
+L.append('Ortam: PHP 8.3.6 (mod_php), **Apache 2.4.58** (`.htaccess`, `AllowOverride All` — cPanel benzeri), MariaDB 10.11.14, Playwright + Chromium (başsız). Kurulum ZIP’i ayrıca hem ana dizin hem `/ikimizden` alt dizin yerleşiminde Apache üzerinde kurulup denendi. Kurulum her çalıştırmada **boş veritabanından** sihirbaz HTTP üzerinden çalıştırılarak yapıldı (`tests/run_clean.sh`).\n')
 L.append('Komutlar: `bash tests/run_clean.sh` (A–E, G, H — HTTP üzerinden) · `node tests/e2e/engine.js` (F, I — tarayıcı).\n')
 L.append('\n## Özet\n')
 L.append('| Geçti | Kaldı | Harici erişim bekliyor |\n|---|---|---|\n| %d | %d | %d |\n' % (ok, bad, len(external)))

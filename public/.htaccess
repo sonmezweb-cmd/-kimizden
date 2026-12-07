@@ -1,9 +1,6 @@
 # İkimizden — Apache / LiteSpeed (cPanel). Alt dizinde de çalışır.
 Options -Indexes
 DirectoryIndex index.php
-<IfModule mod_dir.c>
-  DirectorySlash Off
-</IfModule>
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
