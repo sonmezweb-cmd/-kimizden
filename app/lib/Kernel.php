@@ -56,8 +56,8 @@ final class Kernel
     {
         // Vitrin
         $r->get('/', 'Controllers\SiteController@home');
-        $r->get('/themes', 'Controllers\SiteController@themes');
-        $r->get('/themes/{slug}', 'Controllers\SiteController@theme');
+        $r->get('/koleksiyon', 'Controllers\SiteController@themes');
+        $r->get('/koleksiyon/{slug}', 'Controllers\SiteController@theme');
         $r->get('/preview/{slug}', 'Controllers\InviteController@showcase');
         $r->get('/packages', 'Controllers\SiteController@packages');
         $r->get('/how-it-works', 'Controllers\SiteController@how');

@@ -8,13 +8,13 @@ Bu kılavuz, İkimizden dijital davetiye platformunu paylaşımlı bir cPanel ho
 |---|---|
 | PHP | 8.2 veya üzeri (8.3 önerilir) |
 | PHP eklentileri | pdo_mysql, mbstring, intl, sodium, gd (WebP destekli), fileinfo, curl, json, openssl |
-| Veritabanı | MySQL 8 veya MariaDB 10.4+ (InnoDB, utf8mb4) |
+| Veritabanı | MySQL 8 (önerilir) veya MariaDB 10.4+; MySQL 5.7.8+ da kabul edilir ama test edilmemiştir (InnoDB, utf8mb4) |
 | Web sunucusu | Apache veya LiteSpeed, `mod_rewrite` açık |
 | HTTPS | Canlı ödeme için zorunlu (PayTR bildirim adresi HTTPS olmalı) |
 
 cPanel → **MultiPHP Manager** ile PHP sürümünü, **Select PHP Version → Extensions** ile eklentileri açın. Kurulum sihirbazı bunların hepsini kontrol eder ve eksik olanı kırmızıyla gösterir.
 
-Önerilen PHP ayarları (cPanel → MultiPHP INI Editor): `upload_max_filesize = 64M`, `post_max_size = 70M`, `memory_limit = 256M`, `max_execution_time = 60`. Tema videosu yüklerken bu sınırlar yeterli olmalıdır.
+Önerilen PHP ayarları (cPanel → MultiPHP INI Editor): `upload_max_filesize = 64M`, `post_max_size = 70M`, `memory_limit = 256M`, `max_execution_time = 60`. Sihirbaz ve Yönetim → Sistem ekranı mevcut sınırları **sarı uyarı** olarak gösterir (kurulumu engellemez). Sınır aşılırsa kullanıcı "Dosya çok büyük (sunucu sınırı …)" mesajını görür.
 
 ## 2. ZIP içeriği
 
@@ -76,10 +76,10 @@ cPanel → Domains bölümünde alt alan adının belge kökünü (ör. `/home/K
 ## 4. Adım adım kurulum
 
 1. **Veritabanı:** cPanel → *MySQL Database Wizard* ile boş bir veritabanı ve kullanıcı oluşturun, kullanıcıya veritabanında **ALL PRIVILEGES** verin.
-2. **Dosyalar:** cPanel → *File Manager* ile ZIP'i `/home/KULLANICI/` altına yükleyip açın, klasörleri yukarıdaki yerleşimlerden birine göre taşıyın.
+2. **Dosyalar:** ZIP'i **bilgisayarınızda açın** ve klasörleri FTP (ör. FileZilla) ile yükleyin. cPanel *File Manager* ile büyük bir ZIP'i sunucuda açmak bazen yarıda kalır ve bazı klasörler (ör. `vendor/`) eksik çıkar. Dosya Yöneticisi kullanırsanız açtıktan sonra sihirbazdaki **Paket bütünlüğü** satırını kontrol edin: eksik dosya varsa adlarını gösterir.
 3. **İzinler:** `ikimizden/storage/` ve altındaki klasörler ile `public_html/themes/` yazılabilir olmalı (genellikle 755 klasör / 644 dosya yeterlidir; sihirbaz kontrol eder).
 4. **Sihirbaz:** Tarayıcıda sitenizi açın; otomatik olarak `/install` sayfasına yönlendirilirsiniz.
-   - Sunucu kontrolleri tamamen yeşil olmalı.
+   - Sunucu kontrolleri yeşil olmalı (sarı ⚠ satırlar yalnız uyarıdır). **Paket bütünlüğü** satırı, ZIP'teki tüm dosyaların eksiksiz ve doğru boyutta yüklendiğini doğrular; eksik varsa ilk eksik dosyaları listeler.
    - **Temel URL**: sitenin tam adresi, alt dizin dahil, sonda `/` olmadan (ör. `https://alanadi.com/ikimizden`).
    - Veritabanı bilgileri ve **ilk yönetici** (ad, e-posta, en az 10 karakterli parola).
 5. **Kurulumu tamamla**: sihirbaz tabloları oluşturur, üç temayı ve üç paketi ekler, **uygulama şifreleme anahtarını** üretip `storage/config.php`'ye yazar, ilk yöneticiyi oluşturur ve `storage/install.lock` ile kendini **kilitler**. Kilitten sonra `/install` adresi 404 döner.
@@ -119,6 +119,8 @@ E-postalar ilgili işlemden hemen sonra gönderilir; SMTP geçici olarak hata ve
 | Belirti | Çözüm |
 |---|---|
 | Tüm sayfalar 404 | `.htaccess` yüklenmemiş veya `mod_rewrite` kapalı. Gizli dosyaları göster ayarıyla kontrol edin. |
+| "Composer bağımlılıkları bulunamadı" | `ikimizden/vendor/` klasörü yüklenmemiş. Satırda aranan tam yol yazar; klasörü `app/` ile aynı yere yükleyin. |
+| "Paket eksik veya bozuk" | ZIP yarım açılmış. Listelenen dosyaları (veya tüm paketi) FTP ile yeniden yükleyin. |
 | Beyaz sayfa / 500 | `ikimizden/storage/logs/` altındaki log dosyasına bakın. PHP sürümü ve eklentileri sihirbazdaki listeyle karşılaştırın. |
 | "Uygulama şifreleme anahtarı eksik" | `storage/config.php` bozulmuş veya yanlış kopyalanmış; yedekten geri yükleyin. |
 | Video kaydırmada takılıyor | Sunucunun video dosyaları için `Range` isteklerini desteklediğini kontrol edin (Apache/LiteSpeed varsayılan olarak destekler). |

@@ -49,6 +49,7 @@ final class Catalog
             'body' => $f('body.webp'),
             'seal' => $f('seal.webp'),
             'paper' => $f('paper.webp'),
+            'paper_plain' => $f('paper-plain.webp') ?? $f('paper.webp'),
             'sheen' => $f('sheen-mask.webp'),
             'story_mp4' => $f('story.mp4'),
             'story_webm' => $f('story.webm'),

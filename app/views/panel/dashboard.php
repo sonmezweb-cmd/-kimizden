@@ -1,12 +1,12 @@
 <?php use App\View; ?>
 <div class="page-head">
   <h1 class="h2"><?= e(t('panel.my_orders')) ?></h1>
-  <a class="btn btn-primary btn-sm" href="<?= e(url('/themes')) ?>"><?= e(t('panel.new_order')) ?></a>
+  <a class="btn btn-primary btn-sm" href="<?= e(url('/koleksiyon')) ?>"><?= e(t('panel.new_order')) ?></a>
 </div>
 <?php if (!$cards): ?>
   <div class="empty card">
     <p><?= e(t('panel.no_orders')) ?></p>
-    <a class="btn btn-primary" href="<?= e(url('/themes')) ?>"><?= e(t('home.cta_themes')) ?></a>
+    <a class="btn btn-primary" href="<?= e(url('/koleksiyon')) ?>"><?= e(t('home.cta_themes')) ?></a>
   </div>
 <?php endif; ?>
 <div class="order-cards">

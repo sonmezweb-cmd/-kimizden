@@ -24,12 +24,35 @@ final class InstallController
             $c[] = ["PHP eklentisi: $ext", extension_loaded($ext)];
         }
         $c[] = ['GD WebP desteği', function_exists('imagecreatefromwebp')];
+        // yükleme sınırları: kurulumu engellemez, uyarı verir (tema videosu için 64M önerilir)
+        $up = \App\Csrf::iniBytes((string)ini_get('upload_max_filesize'));
+        $post = \App\Csrf::iniBytes((string)ini_get('post_max_size'));
+        $okLimits = min($up, $post) >= 64 * 1048576;
+        $c[] = ['PHP yükleme sınırı: upload_max_filesize=' . ini_get('upload_max_filesize') . ', post_max_size=' . ini_get('post_max_size')
+            . ($okLimits ? '' : ' — fotoğraflar için en az 16M, tema videosu yüklemek için 64M önerilir (cPanel → MultiPHP INI Editor)'), true, !$okLimits];
         $vendor = APP_ROOT . '/vendor/autoload.php';
         $c[] = [is_file($vendor) ? 'Composer bağımlılıkları (vendor/)' : 'Composer bağımlılıkları bulunamadı — beklenen dosya: ' . $vendor . ' (ZIP\'teki ikimizden/vendor klasörünü app/ klasörüyle aynı yere yükleyin)', is_file($vendor)];
         foreach (['', 'logs', 'uploads', 'cache', 'backups'] as $d) {
             $p = App::storagePath($d);
             if (!is_dir($p)) @mkdir($p, 0775, true);
             $c[] = ['Yazılabilir: storage/' . $d, is_dir($p) && is_writable($p)];
+        }
+        // Paket bütünlüğü: ZIP eksik açıldıysa (ör. Dosya Yöneticisi yarıda kaldıysa) hangi dosyaların eksik olduğunu söyle
+        $manifest = APP_ROOT . '/manifest.json';
+        if (!App::$installed && is_file($manifest)) {
+            $m = json_decode((string)file_get_contents($manifest), true) ?: [];
+            $missing = [];
+            foreach (['app' => APP_ROOT, 'public' => App::publicPath()] as $part => $root) {
+                foreach (($m[$part] ?? []) as $rel => $size) {
+                    $f = $root . '/' . $rel;
+                    if (!is_file($f) || filesize($f) !== (int)$size) $missing[] = ($part === 'app' ? 'ikimizden/' : 'public_html/') . $rel;
+                }
+            }
+            $total = count($m['app'] ?? []) + count($m['public'] ?? []);
+            $label = $missing
+                ? 'Paket eksik veya bozuk: ' . count($missing) . ' / ' . $total . ' dosya bulunamadı ya da boyutu farklı. İlk eksikler: ' . implode(', ', array_slice($missing, 0, 8)) . (count($missing) > 8 ? ' …' : '') . ' — ZIP\'i bilgisayarınızda açıp FTP ile yeniden yükleyin.'
+                : 'Paket bütünlüğü: ' . $total . ' dosyanın tamamı yerinde';
+            $c[] = [$label, !$missing];
         }
         $themes = App::publicPath('themes');
         $c[] = ['Yazılabilir: themes/ (tema medyası yükleme)', is_dir($themes) && is_writable($themes)];
@@ -48,7 +71,7 @@ final class InstallController
         $old = $_POST;
         unset($old['admin_password'], $old['db_pass'], $old['_csrf']);
         $errors = [];
-        foreach (self::checks() as [$label, $ok]) if (!$ok) $errors[] = 'Gereksinim karşılanmıyor: ' . $label;
+        foreach (self::checks() as $chk) if (!$chk[1]) $errors[] = 'Gereksinim karşılanmıyor: ' . $chk[0];
         $base = rtrim(trim((string)($_POST['base_url'] ?? '')), '/');
         if (!filter_var($base, FILTER_VALIDATE_URL) || !preg_match('#^https?://#', $base)) $errors[] = 'Temel URL geçersiz.';
         $email = trim((string)($_POST['admin_email'] ?? ''));
@@ -66,7 +89,9 @@ final class InstallController
                 $ver = (string)$pdo->query('SELECT VERSION()')->fetchColumn();
                 $existing = (int)$pdo->query("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name IN ('users','orders')")->fetchColumn();
                 if ($existing > 0) $errors[] = 'Bu veritabanında zaten İkimizden tabloları var. Boş bir veritabanı seçin.';
-                if (!str_contains(strtolower($ver), 'mariadb') && version_compare($ver, '8.0.0', '<')) $errors[] = "MySQL 8 veya MariaDB 10.4+ gerekli (bulunan: $ver).";
+                $isMaria = str_contains(strtolower($ver), 'mariadb');
+                if ($isMaria && version_compare($ver, '10.4.0', '<')) $errors[] = "MariaDB 10.4 veya üzeri gerekli (bulunan: $ver).";
+                if (!$isMaria && version_compare($ver, '5.7.8', '<')) $errors[] = "MySQL 5.7.8 veya üzeri gerekli; MySQL 8 önerilir (bulunan: $ver).";
             } catch (\Throwable $e) {
                 $errors[] = 'Veritabanına bağlanılamadı. Bilgileri kontrol edin.';
             }

@@ -58,7 +58,7 @@ html:not(.js) .env-poster { position: relative; height: 100svh; }
 @media (max-width: 360px) { .env-ctl span { display: none; } }
 
 /* ----------------------------------------------------------------- mektup */
-.letter { position: relative; background: var(--t-paper) var(--paper-img) center top / 100% auto repeat-y; }
+.letter { position: relative; background: var(--t-paper) var(--paper-plain, none) center top / 600px 600px repeat; }
 .letter-paper { max-width: 640px; margin: 0 auto; padding: 36px 22px calc(40px + env(safe-area-inset-bottom)); text-align: center; }
 .inv-langs { display: flex; justify-content: center; gap: 6px; margin: 0 0 22px; }
 .inv-langs a { font: 600 .78rem "Inter", sans-serif; text-decoration: none; padding: 6px 12px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--t-accent) 45%, transparent); }
@@ -171,9 +171,9 @@ html:not(.js) .env-poster { position: relative; height: 100svh; }
 
 /* ----------------------------------------------------------------- hikâye videosu */
 .story[hidden] { display: none !important; }
-.story { position: relative; background: var(--t-paper) var(--paper-img) center / cover; }
+.story { position: relative; background: var(--t-paper) var(--paper-plain, none) center top / 600px 600px repeat; }
 .story-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
-.story-stage { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--t-paper) var(--paper-img) center / cover; }
+.story-stage { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--t-paper) var(--paper-plain, none) center / 600px 600px repeat; }
 .story-media { position: absolute; }
 .story-media video { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transition: opacity .35s; }
 .story-on .story-media video { opacity: 1; }

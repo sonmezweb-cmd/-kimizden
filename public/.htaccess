@@ -1,19 +1,28 @@
 # İkimizden — Apache / LiteSpeed (cPanel). Alt dizinde de çalışır.
 Options -Indexes
 DirectoryIndex index.php
+<IfModule mod_dir.c>
+  DirectorySlash Off
+</IfModule>
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  # Gerçek dosya ve klasörler doğrudan sunulur
-  RewriteCond %{REQUEST_FILENAME} -f [OR]
-  RewriteCond %{REQUEST_FILENAME} -d
+  # Yalnız gerçek DOSYALAR doğrudan sunulur. Klasör adresleri (ör. /themes) uygulamaya gider;
+  # böylece "301 → 403 Forbidden" klasör yönlendirmesi oluşmaz.
+  RewriteCond %{REQUEST_FILENAME} -f
   RewriteRule ^ - [L]
   RewriteRule ^ index.php [L,QSA]
 </IfModule>
 
 # Uygulama yolu dosyası dışarıdan okunamaz
 <Files "app-path.php">
-  Require all denied
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
 </Files>
 
 <IfModule mod_mime.c>

@@ -18,7 +18,7 @@ $company = array_filter([
       <img src="<?= e(\App\App::baseUrl()) ?>/assets/img/logo-360.webp" width="180" height="60" alt="İkimizden — dijital davetiye">
     </a>
     <nav class="site-nav" aria-label="<?= e(t('nav.main')) ?>">
-      <a href="<?= e(url('/themes')) ?>" <?= is_active_path('/themes') ? 'aria-current="page"' : '' ?>><?= e(t('nav.themes')) ?></a>
+      <a href="<?= e(url('/koleksiyon')) ?>" <?= is_active_path('/koleksiyon') ? 'aria-current="page"' : '' ?>><?= e(t('nav.themes')) ?></a>
       <a href="<?= e(url('/packages')) ?>" <?= is_active_path('/packages') ? 'aria-current="page"' : '' ?>><?= e(t('nav.packages')) ?></a>
       <a href="<?= e(url('/how-it-works')) ?>" <?= is_active_path('/how-it-works') ? 'aria-current="page"' : '' ?>><?= e(t('nav.how')) ?></a>
       <a href="<?= e(url('/faq')) ?>" <?= is_active_path('/faq') ? 'aria-current="page"' : '' ?>><?= e(t('nav.faq')) ?></a>
@@ -34,7 +34,7 @@ $company = array_filter([
       <details class="menu-mobile">
         <summary aria-label="<?= e(t('nav.menu')) ?>"><?= View::partial('partials/icon', ['name' => 'menu']) ?></summary>
         <div class="menu-mobile-panel">
-          <a href="<?= e(url('/themes')) ?>"><?= e(t('nav.themes')) ?></a>
+          <a href="<?= e(url('/koleksiyon')) ?>"><?= e(t('nav.themes')) ?></a>
           <a href="<?= e(url('/packages')) ?>"><?= e(t('nav.packages')) ?></a>
           <a href="<?= e(url('/how-it-works')) ?>"><?= e(t('nav.how')) ?></a>
           <a href="<?= e(url('/faq')) ?>"><?= e(t('nav.faq')) ?></a>
@@ -63,7 +63,7 @@ $company = array_filter([
       <?php endif; ?>
     </div>
     <nav aria-label="<?= e(t('nav.footer')) ?>" class="foot-links">
-      <a href="<?= e(url('/themes')) ?>"><?= e(t('nav.themes')) ?></a>
+      <a href="<?= e(url('/koleksiyon')) ?>"><?= e(t('nav.themes')) ?></a>
       <a href="<?= e(url('/packages')) ?>"><?= e(t('nav.packages')) ?></a>
       <a href="<?= e(url('/faq')) ?>"><?= e(t('nav.faq')) ?></a>
       <a href="<?= e(url('/contact')) ?>"><?= e(t('nav.contact')) ?></a>

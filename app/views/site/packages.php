@@ -17,7 +17,7 @@
             <dt><?= e(t('pkg.languages_label')) ?></dt><dd><?= (int)$p['max_languages'] ?></dd>
             <dt><?= e(t('pkg.groups_label')) ?></dt><dd><?= (int)$p['guest_groups'] ? e(t('common.yes')) : e(t('common.no')) ?></dd>
           </dl>
-          <a class="btn btn-primary btn-block" href="<?= e(url('/themes')) ?>"><?= e(t('packages.choose_theme')) ?></a>
+          <a class="btn btn-primary btn-block" href="<?= e(url('/koleksiyon')) ?>"><?= e(t('packages.choose_theme')) ?></a>
         </article>
       <?php endforeach; ?>
     </div>

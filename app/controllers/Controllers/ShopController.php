@@ -32,12 +32,12 @@ final class ShopController
     public function newOrder(): void
     {
         $u = Auth::user();
-        if ($u['role'] !== 'customer') { flash('error', t('cart.customers_only')); redirect(url('/themes')); }
+        if ($u['role'] !== 'customer') { flash('error', t('cart.customers_only')); redirect(url('/koleksiyon')); }
         $sel = $_SESSION['cart'] ?? null;
-        if (!$sel) redirect(url('/themes'));
+        if (!$sel) redirect(url('/koleksiyon'));
         $r = Orders::create((int)$u['id'], $sel['theme'], $sel['package'], $sel['addons'], I18n::$lang);
         unset($_SESSION['cart']);
-        if (!$r['ok']) { flash('error', t($r['error'])); redirect(url('/themes')); }
+        if (!$r['ok']) { flash('error', t($r['error'])); redirect(url('/koleksiyon')); }
         $o = Orders::findById($r['id']);
         redirect(url('/checkout/' . $o['public_no']));
     }

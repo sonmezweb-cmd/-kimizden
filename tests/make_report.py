@@ -13,7 +13,8 @@ external = [
     ('B. Ödeme', 'Canlı modda gerçek kartla tahsilat', 'Mağaza bilgileri ve canlı alan adı gerekli.'),
     ('B. Ödeme', 'PayTR resmi dokümanının (iframe-api-1/2-adim) güncel hâliyle alan/imza sırası karşılaştırması ve RU ödeme dili desteği', 'dev.paytr.com bu ortamdan açılamadı (ağ politikası). Alanlar ve imza sırası PayTR’nin bilinen PHP örneğiyle ve açık kaynak bir entegrasyonla karşılaştırıldı; RU için “en” kullanılıyor.'),
     ('E-posta', 'SMTP ile gerçek e-posta teslimi (ödeme, taslak, revizyon, onay, yayın, parola sıfırlama)', 'SMTP hesabı verilmedi. E-postaların doğru dilde, tek sefer (dedupe) kuyruğa alındığı test edildi; gönderim denenmedi.'),
-    ('Kurulum', 'Gerçek cPanel hostingde ZIP kurulumu, HTTPS ve Apache/LiteSpeed .htaccess davranışı', 'Hosting erişimi yok. Kurulum PHP 8.3 + MariaDB 10.11 ile yerel sunucuda, ana dizin ve /ikimizden alt dizininde test edildi.'),
+    ('Kurulum', 'Gerçek cPanel hostingde (LiteSpeed/Apache, HTTPS) ZIP kurulumu', 'Hosting erişimi yok. Aynı ZIP yerel Apache 2.4 + PHP 8.3 + MariaDB 10.11 üzerinde ana dizinde ve /ikimizden alt dizininde kurulup test edildi; LiteSpeed ve HTTPS denenmedi.'),
+    ('Kurulum', 'MySQL 5.7 ile kurulum', 'Kabul ediliyor ama bu ortamda MySQL 5.7 yok; test edilmedi.'),
     ('I. Cihazlar', 'Fiziksel iPhone’da iOS Safari (video kaydırma, güvenli alan, sticky, ses)', 'Fiziksel cihaz yok. iPhone 13 ölçüleri yalnız Chromium emülasyonuyla denendi; WebKit/Safari çalıştırılmadı.'),
     ('I. Cihazlar', 'Fiziksel Android telefonda Chrome', 'Fiziksel cihaz yok; Pixel 7 yatay emülasyonu Chromium ile denendi.'),
     ('Paylaşım', 'WhatsApp’ta gerçek bağlantı önizlemesi (Open Graph görsel/başlık)', 'Herkese açık alan adı gerekli; meta etiketleri sayfada doğrulandı.'),
@@ -26,7 +27,7 @@ bad = sum(1 for r in rows if r['result'] != 'Geçti')
 L = []
 L.append('# Test Raporu — İkimizden 1.0.0\n')
 L.append('Tarih: %s (UTC)  \n' % datetime.datetime.now(datetime.UTC).strftime('%Y-%m-%d %H:%M'))
-L.append('Ortam: PHP 8.3.6, MariaDB 10.11.14, PHP geliştirme sunucusu (`public/router.php`), Playwright + Chromium (başsız). Kurulum her çalıştırmada **boş veritabanından** sihirbaz HTTP üzerinden çalıştırılarak yapıldı (`tests/run_clean.sh`).\n')
+L.append('Ortam: PHP 8.3.6 (mod_php), **Apache 2.4.58** (`.htaccess`, `AllowOverride All` — cPanel benzeri), MariaDB 10.11.14, Playwright + Chromium (başsız). Kurulum ZIP'i ayrıca hem ana dizin hem `/ikimizden` alt dizin yerleşiminde Apache üzerinde kurulup denendi. Kurulum her çalıştırmada **boş veritabanından** sihirbaz HTTP üzerinden çalıştırılarak yapıldı (`tests/run_clean.sh`).\n')
 L.append('Komutlar: `bash tests/run_clean.sh` (A–E, G, H — HTTP üzerinden) · `node tests/e2e/engine.js` (F, I — tarayıcı).\n')
 L.append('\n## Özet\n')
 L.append('| Geçti | Kaldı | Harici erişim bekliyor |\n|---|---|---|\n| %d | %d | %d |\n' % (ok, bad, len(external)))

@@ -158,6 +158,11 @@ def build(slug, src):
     body.save(os.path.join(wd, 'body.webp'), 'WEBP', quality=84, method=6)
     tex.save(os.path.join(wd, 'texture.webp'), 'WEBP', quality=82, method=6)
     pap.save(os.path.join(wd, 'paper.webp'), 'WEBP', quality=84, method=6)
+    # çerçevesiz, dikişsiz kâğıt dokusu (mektup ve hikâye arka planı; çerçeve çizgisi tekrar etmesin)
+    c = pap.crop((W // 2 - 300, H // 2 - 300, W // 2 + 300, H // 2 + 300))
+    tile = Image.new('RGB', (1200, 1200)); tile.paste(c, (0, 0)); tile.paste(c.transpose(Image.FLIP_LEFT_RIGHT), (600, 0))
+    tile.paste(tile.crop((0, 0, 1200, 600)).transpose(Image.FLIP_TOP_BOTTOM), (0, 600))
+    tile.save(os.path.join(wd, 'paper-plain.webp'), 'WEBP', quality=80, method=6)
     rgba(np.full((H, W, 3), 255, np.float32), sheen).resize((540, 960), Image.LANCZOS).save(os.path.join(wd, 'sheen-mask.webp'), 'WEBP', quality=80, method=6)
     # parıltı noktaları: ışık maskesinin en parlak, birbirinden uzak noktaları
     sm = blur(sheen, 3)

@@ -164,6 +164,7 @@ S = {
 'upload.err.size': ('Dosya çok büyük.', 'The file is too large.', 'Файл слишком большой.'),
 'upload.err.type': ('Bu dosya türü desteklenmiyor.', 'This file type is not supported.', 'Этот тип файла не поддерживается.'),
 'upload.err.dimensions': ('Görsel boyutu uygun değil.', 'The image dimensions are not suitable.', 'Неподходящий размер изображения.'),
+'upload.err.server_limit': ('sunucu sınırı {n}', 'server limit {n}', 'лимит сервера {n}'),
 'upload.err.limit': ('Fotoğraf sınırına ulaşıldı.', 'Photo limit reached.', 'Достигнут лимит фотографий.'),
 
 # önizleme ve onay

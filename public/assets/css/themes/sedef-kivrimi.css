@@ -1,0 +1,274 @@
+/* İkimizden — Sedef Kıvrımı tipografisi ve ayrıntıları.
+   Yalnız .theme-sedef-kivrimi gövdesinde geçerlidir.
+   İsim: Pinyon Script (Kiril: Great Vibes) · Etiket: Tenor Sans · Metin: EB Garamond · Gümüş-leylak sedef */
+
+@font-face { font-family: "Pinyon Script"; src: url("../../fonts/PinyonScript.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "EB Garamond"; src: url("../../fonts/EBGaramond-var.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: "EB Garamond"; src: url("../../fonts/EBGaramond-Italic-var.woff2") format("woff2"); font-weight: 400 800; font-style: italic; font-display: swap; }
+@font-face { font-family: "Tenor Sans"; src: url("../../fonts/TenorSans.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Sedef Script"; src: url("../../fonts/PinyonScript.woff2") format("woff2"); unicode-range: U+0000-024F, U+0300-036F, U+1E00-1EFF, U+2000-206F; font-display: swap; }
+@font-face { font-family: "Sedef Script"; src: url("../../fonts/GreatVibes.woff2") format("woff2"); unicode-range: U+0400-04FF; font-display: swap; }
+
+.theme-sedef-kivrimi {
+  --g-ink: #3b3150;
+  --g-ink-soft: #5c5172;
+  --g-copper: #7f6fa0;
+  --g-copper-lt: #c3b6dc;
+  --g-hair: rgba(127, 111, 160, .42);
+  --g-script: "Sedef Script", "Pinyon Script", "Great Vibes", cursive;
+  --g-caps: "Tenor Sans", "Inter", system-ui, sans-serif;
+  --g-text: "EB Garamond", "Cormorant Garamond", Georgia, serif;
+  --g-foil: linear-gradient(100deg, #4f4468 0%, #7b6d9c 24%, #b8acd2 40%, #8e80ae 56%, #5f537c 74%, #a395c4 100%);
+  font-family: var(--g-text);
+  color: var(--g-ink);
+  font-feature-settings: "kern", "liga", "lnum";
+}
+
+/* ---------------------------------------------------------------- zarf üzerindeki isim ve tarih */
+.theme-sedef-kivrimi .env-names {
+  font-family: var(--g-script);
+  font-weight: 400;
+  font-size: clamp(3.5rem, 16.5vw, 6.4rem);
+  line-height: 1.02;
+  letter-spacing: 0;
+}
+.theme-sedef-kivrimi .env-names .n1,
+.theme-sedef-kivrimi .env-names .n2,
+.theme-sedef-kivrimi .s-names,
+.theme-sedef-kivrimi .inv-foot-names {
+  background: var(--g-foil);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  padding: .08em .12em .18em; /* el yazısı kuyrukları kesilmesin */
+}
+.theme-sedef-kivrimi .env-names .amp,
+.theme-sedef-kivrimi .s-names .amp {
+  display: block;
+  margin: .02em auto .04em;
+  font-family: var(--g-text);
+  font-style: italic;
+  font-weight: 400;
+  font-size: .42em;
+  color: var(--g-copper);
+  -webkit-text-fill-color: var(--g-copper);
+  line-height: 1;
+}
+.theme-sedef-kivrimi .env-date {
+  margin-top: 1.1em;
+  font-family: var(--g-caps);
+  font-weight: 400;
+  font-size: clamp(.82rem, 3.4vw, 1.05rem);
+  letter-spacing: .28em;
+  color: var(--g-ink-soft);
+}
+.theme-sedef-kivrimi .env-date::before,
+.theme-sedef-kivrimi .env-date::after { width: 2.4em; background: linear-gradient(90deg, transparent, var(--g-copper)); height: 1px; margin: 0 .9em; }
+.theme-sedef-kivrimi .env-date::after { background: linear-gradient(90deg, var(--g-copper), transparent); }
+
+/* zarf üzerindeki küçük düğmeler */
+.theme-sedef-kivrimi .env-hint-btn,
+.theme-sedef-kivrimi .env-ctl { font-family: var(--g-caps); font-weight: 400; letter-spacing: .2em; }
+.theme-sedef-kivrimi .env-hint-btn { font-size: .78rem; background: rgba(43, 8, 22, .35); border-color: rgba(230, 190, 170, .45); }
+.theme-sedef-kivrimi .env-ctl { letter-spacing: .12em; font-size: .72rem; }
+
+/* ---------------------------------------------------------------- mektup */
+.theme-sedef-kivrimi .letter-paper { max-width: 600px; padding-top: 44px; }
+.theme-sedef-kivrimi .inv-langs a { font-family: var(--g-caps); letter-spacing: .16em; font-size: .74rem; border-color: var(--g-hair); }
+.theme-sedef-kivrimi .greeting { font-family: var(--g-text); font-style: italic; font-size: 1.45rem; color: var(--g-ink-soft); }
+.theme-sedef-kivrimi .intro {
+  font-family: var(--g-caps);
+  font-weight: 400;
+  font-size: .86rem;
+  letter-spacing: .3em;
+  color: var(--g-copper);
+  margin-bottom: 22px;
+}
+.theme-sedef-kivrimi .letter-body {
+  font-family: var(--g-text);
+  font-size: 1.24rem;
+  line-height: 1.78;
+  color: var(--g-ink);
+  text-wrap: pretty;
+  hyphens: manual;
+}
+.theme-sedef-kivrimi .letter-body p:first-child::first-letter {
+  font-family: var(--g-script);
+  float: none;
+  font-size: 1.9em;
+  line-height: 0;
+  color: var(--g-copper);
+  padding-right: .02em;
+}
+
+/* bölüm başlıkları: büyük harf, iki yanda bakır kıl çizgi, ortada küçük baklava */
+.theme-sedef-kivrimi .sec-title {
+  font-family: var(--g-caps);
+  font-weight: 400;
+  font-size: clamp(.86rem, 3.9vw, 1.02rem);
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--g-ink-soft);
+  margin: 58px 0 24px;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.theme-sedef-kivrimi .sec-title::before,
+.theme-sedef-kivrimi .sec-title::after {
+  content: "";
+  flex: 0 1 70px;
+  min-width: 18px;
+  height: 1px;
+  margin: 0;
+  background: linear-gradient(90deg, transparent, var(--g-copper));
+}
+.theme-sedef-kivrimi .sec-title::after { background: linear-gradient(90deg, var(--g-copper), transparent); }
+
+.theme-sedef-kivrimi .kicker,
+.theme-sedef-kivrimi .s-kicker {
+  font-family: var(--g-caps);
+  font-weight: 400;
+  letter-spacing: .3em;
+  color: var(--g-copper);
+}
+
+/* geri sayım */
+.theme-sedef-kivrimi .cd-grid { gap: 10px; }
+.theme-sedef-kivrimi .cd-cell {
+  border: 0;
+  border-top: 1px solid var(--g-hair);
+  border-bottom: 1px solid var(--g-hair);
+  border-radius: 0;
+  background: transparent;
+  padding: 14px 2px 12px;
+}
+.theme-sedef-kivrimi .cd-cell::before { display: none; }
+.theme-sedef-kivrimi .cd-cell strong { font-family: var(--g-text); font-weight: 400; font-size: clamp(1.9rem, 8vw, 2.6rem); color: var(--g-ink); font-variant-numeric: lining-nums tabular-nums; }
+.theme-sedef-kivrimi .cd-cell span { font-family: var(--g-caps); font-weight: 400; font-size: .68rem; letter-spacing: .22em; color: var(--g-copper); opacity: 1; }
+.theme-sedef-kivrimi .cd-done { font-family: var(--g-script); font-style: normal; font-size: 2.2rem; color: var(--g-copper); }
+
+/* söz */
+.theme-sedef-kivrimi .quote::before,
+.theme-sedef-kivrimi .quote::after { background: linear-gradient(90deg, transparent, var(--g-copper), transparent); }
+.theme-sedef-kivrimi .quote-mark { font-family: var(--g-text); font-style: italic; color: var(--g-copper-lt); font-size: 3.6rem; }
+.theme-sedef-kivrimi .quote blockquote { font-family: var(--g-text); font-style: italic; font-size: 1.42rem; line-height: 1.6; color: var(--g-ink); }
+.theme-sedef-kivrimi .quote figcaption { font-family: var(--g-caps); font-weight: 400; letter-spacing: .26em; font-size: .76rem; color: var(--g-copper); opacity: 1; }
+
+/* program kartları: ince çift kıl çerçeve, gölgesiz kâğıt */
+.theme-sedef-kivrimi .event {
+  background: rgba(255, 252, 247, .55);
+  border: 1px solid var(--g-hair);
+  border-radius: 2px;
+  box-shadow: none;
+  outline: 1px solid rgba(168, 99, 76, .22);
+  outline-offset: -7px;
+  padding: 34px 26px 28px;
+}
+.theme-sedef-kivrimi .event-type { font-family: var(--g-caps); font-weight: 400; font-size: .86rem; letter-spacing: .32em; color: var(--g-copper); margin-bottom: 12px; }
+.theme-sedef-kivrimi .event-date { font-family: var(--g-text); font-weight: 400; font-size: 1.42rem; color: var(--g-ink); }
+.theme-sedef-kivrimi .event-time { font-family: var(--g-caps); font-weight: 400; font-size: 1.12rem; letter-spacing: .14em; color: var(--g-ink-soft); margin: 6px 0 16px; }
+.theme-sedef-kivrimi .event-time .tz { font-family: var(--g-text); font-style: italic; letter-spacing: 0; font-size: .86rem; margin-top: 2px; }
+.theme-sedef-kivrimi .event-venue { font-family: var(--g-text); font-style: italic; font-weight: 500; font-size: 1.36rem; color: var(--g-ink); }
+.theme-sedef-kivrimi .event-address { font-family: var(--g-text); font-size: 1.02rem; line-height: 1.55; color: var(--g-ink-soft); opacity: 1; }
+.theme-sedef-kivrimi .event-desc { font-family: var(--g-text); font-size: 1rem; }
+
+.theme-sedef-kivrimi .map-card { border-radius: 2px; border-color: var(--g-hair); background: rgba(255, 250, 245, .7); }
+.theme-sedef-kivrimi .map-open::after { opacity: .6; }
+.theme-sedef-kivrimi .map-open strong { font-family: var(--g-text); font-weight: 500; font-size: 1.08rem; }
+.theme-sedef-kivrimi .map-open small { font-family: var(--g-caps); letter-spacing: .14em; font-size: .7rem; }
+.theme-sedef-kivrimi .map-pin { background: var(--g-ink); box-shadow: 0 0 0 4px rgba(168, 99, 76, .18); }
+.theme-sedef-kivrimi .map-show { font-family: var(--g-caps); font-weight: 400; letter-spacing: .18em; font-size: .74rem; border-top-color: var(--g-hair); }
+
+/* düğmeler: ince harfli, kıl çerçeveli */
+.theme-sedef-kivrimi .ibtn {
+  font-family: var(--g-caps);
+  font-weight: 400;
+  font-size: .8rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  min-height: 46px;
+  padding: 0 18px;
+  background: var(--g-ink);
+  border-color: var(--g-ink);
+}
+.theme-sedef-kivrimi .ibtn:hover { box-shadow: 0 0 0 3px rgba(168, 99, 76, .25); transform: none; }
+.theme-sedef-kivrimi .ibtn-ghost { background: transparent; color: var(--g-ink); border-color: var(--g-hair); }
+.theme-sedef-kivrimi .ibtn-wa { background: #1f6b47; border-color: #1f6b47; }
+.theme-sedef-kivrimi .ibtn .ic { width: 16px; height: 16px; }
+
+/* galeri ve bilgi bölümleri */
+.theme-sedef-kivrimi .gal-item img { border-radius: 2px; }
+.theme-sedef-kivrimi .cover-photo img { border-radius: 2px; box-shadow: 0 0 0 1px var(--g-hair), 0 24px 50px -30px rgba(71, 16, 31, .5); }
+.theme-sedef-kivrimi .info p,
+.theme-sedef-kivrimi .contact p { font-family: var(--g-text); font-size: 1.12rem; line-height: 1.7; }
+
+/* katılım formu */
+.theme-sedef-kivrimi .rsvp > p { font-family: var(--g-text); font-style: italic; font-size: 1.05rem; }
+.theme-sedef-kivrimi .rsvp-choice legend { font-family: var(--g-text); font-style: italic; font-weight: 400; font-size: 1.3rem; }
+.theme-sedef-kivrimi .pill span { font-family: var(--g-caps); font-weight: 400; letter-spacing: .16em; font-size: .86rem; text-transform: uppercase; border-radius: 2px; border-color: var(--g-hair); min-height: 54px; }
+.theme-sedef-kivrimi .pill input:checked + span { background: var(--g-ink); border-color: var(--g-ink); }
+.theme-sedef-kivrimi .ifield { font-family: var(--g-caps); font-weight: 400; letter-spacing: .14em; font-size: .78rem; text-transform: uppercase; color: var(--g-ink-soft); }
+.theme-sedef-kivrimi .ifield small { text-transform: none; letter-spacing: 0; font-family: var(--g-text); font-style: italic; }
+.theme-sedef-kivrimi .ifield input,
+.theme-sedef-kivrimi .ifield textarea {
+  font-family: var(--g-text);
+  font-size: 1.1rem;
+  letter-spacing: 0;
+  text-transform: none;
+  border: 0;
+  border-bottom: 1px solid var(--g-copper);
+  border-radius: 0;
+  background: rgba(255, 252, 247, .6);
+  padding: 11px 10px;
+}
+.theme-sedef-kivrimi .ifield textarea { border: 1px solid var(--g-hair); padding: 10px 12px; background: rgba(255, 252, 247, .5); }
+.theme-sedef-kivrimi .ifield input:focus,
+.theme-sedef-kivrimi .ifield textarea:focus { outline: none; border-color: var(--g-copper); box-shadow: 0 1px 0 0 var(--g-copper); }
+.theme-sedef-kivrimi .ibtn-primary { margin-top: 14px; }
+.theme-sedef-kivrimi .rsvp-flash { font-family: var(--g-text); font-weight: 500; border-radius: 2px; }
+.theme-sedef-kivrimi .muted.small,
+.theme-sedef-kivrimi .rsvp .muted { font-family: var(--g-text); font-style: italic; }
+
+/* alt imza */
+.theme-sedef-kivrimi .inv-foot { margin-top: 70px; }
+.theme-sedef-kivrimi .inv-foot-names { font-family: var(--g-script); font-size: 2.6rem; line-height: 1.2; }
+
+/* ---------------------------------------------------------------- hikâye videosu üzerindeki bilgiler */
+.theme-sedef-kivrimi .story-box { color: var(--g-ink); }
+.theme-sedef-kivrimi .s-names { font-family: var(--g-script); font-size: 3.3em; line-height: 1.05; display: inline-block; }
+.theme-sedef-kivrimi .s-date { font-family: var(--g-caps); font-size: .95em; letter-spacing: .24em; text-transform: uppercase; color: var(--g-ink-soft); }
+.theme-sedef-kivrimi .s-evdate { font-family: var(--g-text); font-weight: 400; font-size: 1.3em; }
+.theme-sedef-kivrimi .s-evtime { font-family: var(--g-caps); font-weight: 400; letter-spacing: .14em; font-size: 1.05em; color: var(--g-ink-soft); }
+.theme-sedef-kivrimi .s-venue { font-family: var(--g-text); font-style: italic; font-weight: 500; font-size: 1.2em; }
+.theme-sedef-kivrimi .s-quote { font-family: var(--g-text); font-style: italic; font-size: 1.38em; line-height: 1.5; }
+.theme-sedef-kivrimi .s-by { font-family: var(--g-caps); font-weight: 400; letter-spacing: .24em; color: var(--g-copper); opacity: 1; }
+.theme-sedef-kivrimi .s-cd .cd-cell { background: rgba(255, 252, 247, .55); }
+.theme-sedef-kivrimi .s-place { border-radius: 2px; border-color: var(--g-hair); background: rgba(255, 252, 247, .82); }
+.theme-sedef-kivrimi .s-place strong { font-family: var(--g-text); font-weight: 500; font-size: 1.05em; }
+.theme-sedef-kivrimi .s-place small { font-family: var(--g-caps); letter-spacing: .12em; }
+.theme-sedef-kivrimi .s-actions .ibtn { min-height: 42px; font-size: .72em; }
+
+/* Sedef Kıvrımı: Tenor Sans geniş harflidir; aralıklar ve boyutlar ona göre */
+.theme-sedef-kivrimi .sec-title { font-size: clamp(.78rem, 3.5vw, .92rem); letter-spacing: .28em; }
+.theme-sedef-kivrimi .intro { font-size: .78rem; letter-spacing: .26em; }
+.theme-sedef-kivrimi .event-type { font-size: .78rem; letter-spacing: .26em; }
+.theme-sedef-kivrimi .event-time { font-size: 1rem; letter-spacing: .1em; }
+.theme-sedef-kivrimi .env-date { font-size: clamp(.74rem, 3.1vw, .95rem); letter-spacing: .24em; }
+.theme-sedef-kivrimi .ibtn { font-size: .74rem; letter-spacing: .14em; border-radius: 999px; }
+.theme-sedef-kivrimi .pill span { font-size: .78rem; border-radius: 999px; }
+.theme-sedef-kivrimi .ifield { font-size: .72rem; }
+.theme-sedef-kivrimi .cd-cell span { font-size: .62rem; }
+.theme-sedef-kivrimi .event { border-radius: 14px; outline-offset: -8px; }
+.theme-sedef-kivrimi .map-card,
+.theme-sedef-kivrimi .s-place { border-radius: 12px; }
+.theme-sedef-kivrimi .env-hint-btn,
+.theme-sedef-kivrimi .env-ctl { font-family: var(--g-caps); letter-spacing: .16em; }
+.theme-sedef-kivrimi .env-hint-btn { font-size: .72rem; }
+.theme-sedef-kivrimi .ibtn-wa { background: #2f7356; border-color: #2f7356; }
+.theme-sedef-kivrimi .env-hint-btn { color: #43385a; background: rgba(255, 255, 255, .6); border-color: rgba(127, 111, 160, .35); text-shadow: none; }
+.theme-sedef-kivrimi .env-ctl { color: #43385a; background: rgba(255, 255, 255, .55); border-color: rgba(127, 111, 160, .3); }

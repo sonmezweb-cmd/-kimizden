@@ -22,7 +22,7 @@ if ($role === 'admin') {
 } elseif ($role === 'designer') {
     $nav = [['/designer', 'designer.title', 'brush', true], ['/panel/account', 'panel.account', 'user', true]];
 } else {
-    $nav = [['/panel', 'panel.my_orders', 'orders', true], ['/themes', 'nav.themes', 'theme', true], ['/panel/account', 'panel.account', 'user', true]];
+    $nav = [['/panel', 'panel.my_orders', 'orders', true], ['/koleksiyon', 'nav.themes', 'theme', true], ['/panel/account', 'panel.account', 'user', true]];
 }
 $active = function (string $p) {
     if ($p === '/admin' || $p === '/panel') return current_path() === $p;

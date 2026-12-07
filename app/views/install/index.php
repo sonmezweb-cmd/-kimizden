@@ -4,8 +4,8 @@
   <p class="muted">Gereksinimler kontrol edilir, veritabanı tabloları oluşturulur, ilk yönetici ve şifreleme anahtarı üretilir. Kurulum bitince sihirbaz kilitlenir.</p>
   <h2 class="h4">Sunucu kontrolleri</h2>
   <ul class="checks">
-    <?php foreach ($checks as [$label, $ok]): ?>
-      <li class="<?= $ok ? 'ok' : 'bad' ?>"><?= $ok ? '✓' : '✗' ?> <?= e($label) ?></li>
+    <?php foreach ($checks as $chk): [$label, $ok] = $chk; $warn = !empty($chk[2]); ?>
+      <li class="<?= $warn ? 'warn' : ($ok ? 'ok' : 'bad') ?>"><?= $warn ? '⚠' : ($ok ? '✓' : '✗') ?> <?= e($label) ?></li>
     <?php endforeach; ?>
   </ul>
   <?php if ($errors): ?><div class="flash flash-error"><ul><?php foreach ($errors as $er): ?><li><?= e($er) ?></li><?php endforeach; ?></ul></div><?php endif; ?>

@@ -20,6 +20,9 @@ final class Session
         ini_set('session.use_strict_mode', '1');
         ini_set('session.use_only_cookies', '1');
         ini_set('session.gc_maxlifetime', '28800');
+        // Özel oturum klasörü sistemin temizlik görevine dahil değildir: PHP'nin kendi temizliği açık olsun
+        ini_set('session.gc_probability', '1');
+        ini_set('session.gc_divisor', '200');
         $dir = App::storagePath('sessions');
         if (is_dir($dir) || @mkdir($dir, 0770, true)) {
             session_save_path($dir);

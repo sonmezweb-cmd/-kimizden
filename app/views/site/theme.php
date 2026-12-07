@@ -9,7 +9,7 @@ use App\Fmt;
       <a class="btn btn-primary btn-block" href="<?= e(url('/preview/' . $theme['slug'])) ?>"><?= e(t('theme.live_preview')) ?></a>
     </div>
     <div>
-      <p class="eyebrow"><a href="<?= e(url('/themes')) ?>"><?= e(t('nav.themes')) ?></a></p>
+      <p class="eyebrow"><a href="<?= e(url('/koleksiyon')) ?>"><?= e(t('nav.themes')) ?></a></p>
       <h1 class="h1"><?= e(loc($theme['name'])) ?></h1>
       <p class="lead"><?= e(loc($theme['description'])) ?></p>
       <ul class="ticks">

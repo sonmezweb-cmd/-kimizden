@@ -772,6 +772,7 @@ return [
     'upload.err.dimensions' => 'Неподходящий размер изображения.',
     'upload.err.failed' => 'Ошибка загрузки.',
     'upload.err.limit' => 'Достигнут лимит фотографий.',
+    'upload.err.server_limit' => 'лимит сервера {n}',
     'upload.err.size' => 'Файл слишком большой.',
     'upload.err.type' => 'Этот тип файла не поддерживается.',
     'upload.ok' => '{name} загружено.',

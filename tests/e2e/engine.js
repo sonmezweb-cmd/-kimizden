@@ -185,7 +185,7 @@ const scrollFrac = async (p, f, wait = 500) => { await p.evaluate((f) => { const
   await p.context().close();
 
   scen = 'I. Ekran genişlikleri ve cihazlar';
-  const pages = ['/', '/themes', '/themes/sedef-kivrimi', '/packages', '/faq', '/contact', '/login', '/register', '/ru/', '/preview/zeytin-varak', '/en/preview/sedef-kivrimi'];
+  const pages = ['/', '/koleksiyon', '/koleksiyon/sedef-kivrimi', '/packages', '/faq', '/contact', '/login', '/register', '/ru/', '/preview/zeytin-varak', '/en/preview/sedef-kivrimi'];
   for (const w of [320, 390, 768, 1440]) {
     let overflow = [];
     for (const u of pages) {

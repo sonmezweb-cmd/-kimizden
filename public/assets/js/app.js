@@ -180,7 +180,7 @@
             .then(function (j) {
               var r0 = j.results && j.results[0];
               if (r0 && r0.ok) { row.textContent = file.name + ' ✓'; row.className = 'up-row ok'; finish(); }
-              else throw new Error((r0 && r0.error) || MSG.upfail);
+              else throw new Error((r0 && r0.error) || j.error || MSG.upfail);
             })
             .catch(function (err) {
               row.className = 'up-row err';

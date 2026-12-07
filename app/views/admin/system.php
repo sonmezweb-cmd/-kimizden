@@ -19,6 +19,6 @@
 </div>
 <section class="card">
   <h2 class="h4"><?= e(t('admin.server_checks')) ?></h2>
-  <ul class="checks"><?php foreach ($checks as [$label, $ok]): ?><li class="<?= $ok ? 'ok' : 'bad' ?>"><?= $ok ? '✓' : '✗' ?> <?= e($label) ?></li><?php endforeach; ?></ul>
+  <ul class="checks"><?php foreach ($checks as $chk): [$label, $ok] = $chk; $warn = !empty($chk[2]); ?><li class="<?= $warn ? 'warn' : ($ok ? 'ok' : 'bad') ?>"><?= $warn ? '⚠' : ($ok ? '✓' : '✗') ?> <?= e($label) ?></li><?php endforeach; ?></ul>
   <form method="post" action="<?= e(url('/admin/system')) ?>"><?= csrf_field() ?><input type="hidden" name="action" value="clear_cache"><button class="btn btn-sm btn-ghost"><?= e(t('admin.clear_cache')) ?></button></form>
 </section>

@@ -89,8 +89,8 @@ final class SiteController
     public function sitemap(): void
     {
         header('Content-Type: application/xml; charset=utf-8');
-        $paths = ['/', '/themes', '/packages', '/how-it-works', '/faq', '/contact'];
-        foreach (Catalog::themes() as $t) $paths[] = '/themes/' . $t['slug'];
+        $paths = ['/', '/koleksiyon', '/packages', '/how-it-works', '/faq', '/contact'];
+        foreach (Catalog::themes() as $t) $paths[] = '/koleksiyon/' . $t['slug'];
         echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
         echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">' . "\n";
         foreach ($paths as $p) {

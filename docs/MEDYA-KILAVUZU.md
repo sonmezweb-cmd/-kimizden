@@ -9,7 +9,7 @@ themes/{tema}/
 ├── poster.webp           ZORUNLU — ilk kare (1080×1920, 9:16). Videonun ilk karesiyle aynı olmalı.
 ├── preview.webp          katalog kartı görseli (yoksa poster kullanılır)
 ├── opening.mp4           açılış videosu — 8 sn, 9:16, 1080×1920, 24 fps, SESSİZ (H.264)
-├── opening.webm          aynı videonun VP9 kopyası (isteğe bağlı; H.264 çözemeyen tarayıcılar için)
+├── opening.webm          aynı videonun VP9 kopyası (isteğe bağlı; kurulum paketinde yok, kaynak kodda var — yönetimden yüklenir)
 ├── opening-wide.mp4      isteğe bağlı yatay video (masaüstü)
 ├── audio/ornament.*      desen ışığı sesi  (%14)
 ├── audio/seal.*          mühür sesi        (%30)
@@ -19,7 +19,8 @@ themes/{tema}/
 ├── body.webp             zarf gövdesi (kapak ve mühür çıkarılmış, şeffaf)
 ├── ornament.webp         kapak kabartması (mühür çıkarılmış, şeffaf)
 ├── texture.webp          kenarlara uzatılan malzeme dokusu (masaüstü)
-├── paper.webp            iç kâğıt dokusu (mektup bölümü ve CSS açılışı)
+├── paper.webp            iç kâğıt (çerçeveli; CSS açılışında yükselen kâğıt)
+├── paper-plain.webp      çerçevesiz, dikişsiz kâğıt dokusu (mektup ve hikâye arka planı)
 ├── sheen-mask.webp       ışık geçişinin yalnız kabartma desende görünmesi için maske
 └── theme.json            geometri (poster yüzdeleri), renkler, parıltı noktaları
 ```
@@ -161,7 +162,7 @@ Zarf açıldıktan sonra sayfada ikinci bir kaydırmalı sahne gelir: kâğıt d
 | Dosya | Açıklama |
 |---|---|
 | `themes/{tema}/story.mp4` | Dikey 9:16 (720×1280 veya 1080×1920), 24 fps, sessiz, sık anahtar kare |
-| `themes/{tema}/story.webm` | Aynı videonun VP9 kopyası (isteğe bağlı) |
+| `themes/{tema}/story.webm` | Aynı videonun VP9 kopyası (isteğe bağlı; kurulum paketinde yok, kaynak kodda var) |
 
 Kurulumla gelen hikâye videosu sizin ürettiğiniz 24 sn'lik videodur; Gül Mührü'nde özgün renkleriyle, Zeytin Varak ve Sedef Kıvrımı'nda yalnız gül/bakır çizgileri adaçayı yeşili ve leylağa çevrilerek kullanılır (kâğıt ve sıcak ışıklar korunur; `tools/media/recolor.py`).
 

@@ -8,6 +8,11 @@
 | Inter (değişken) | Arayüz yazı tipi (Latin, Kiril) | SIL OFL 1.1 | `public/assets/fonts/LICENSE-inter.txt` |
 | Cormorant Garamond | Başlık yazı tipi (Latin, Kiril) | SIL OFL 1.1 | `public/assets/fonts/LICENSE-cormorantgaramond.txt` |
 | Great Vibes | Davetiye isim yazısı (Latin, Kiril) | SIL OFL 1.1 | `public/assets/fonts/LICENSE-greatvibes.txt` |
+| Pinyon Script | Gül Mührü ve Sedef Kıvrımı isim yazısı (Latin) | SIL OFL 1.1 | `public/assets/fonts/LICENSE-pinyonscript.txt` |
+| EB Garamond | Davetiye metin yazısı (Latin, Kiril) | SIL OFL 1.1 | `public/assets/fonts/LICENSE-ebgaramond.txt` |
+| Forum | Gül Mührü başlık ve etiketleri (Latin, Kiril) | SIL OFL 1.1 | `public/assets/fonts/LICENSE-forum.txt` |
+| Cormorant SC | Zeytin Varak etiketleri (Latin, Kiril) | SIL OFL 1.1 | `public/assets/fonts/LICENSE-cormorantsc.txt` |
+| Tenor Sans | Sedef Kıvrımı etiketleri (Latin, Kiril) | SIL OFL 1.1 | `public/assets/fonts/LICENSE-tenorsans.txt` |
 | Marck Script | Yedek el yazısı (Kiril) | SIL OFL 1.1 | `public/assets/fonts/LICENSE-marckscript.txt` |
 | PayTR iframeResizer | Ödeme çerçevesi boyutlandırma | PayTR tarafından sunulur (www.paytr.com) | harici |
 | Remotion 4.x | Açılış videolarının üretimi (yalnız geliştirme aracı, üretimde gerekmez) | Remotion Lisansı — 3 kişiye kadar ekipler için ücretsiz; daha büyük şirketler için şirket lisansı gerekir | `tools/opening-video/` |

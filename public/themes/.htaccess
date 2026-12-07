@@ -1,7 +1,13 @@
 # Tema medyası: kod çalıştırma kapalı
-Options -Indexes -ExecCGI
+Options -Indexes
 <FilesMatch "\.(php|phtml|phar|pl|py|cgi|sh|shtml|htm|html|js|svg)$">
-  Require all denied
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
 </FilesMatch>
 RemoveHandler .php .phtml .phar
 RemoveType .php .phtml .phar

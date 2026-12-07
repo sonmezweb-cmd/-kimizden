@@ -35,7 +35,7 @@ final class InviteController
         if (!$t || (!(int)$t['is_active'] && !Auth::is('admin'))) abort(404);
         $lang = I18n::$lang;
         $c = InviteView::showcaseContent($lang);
-        $this->render(InviteView::build($c, $t, $lang, 'showcase', ['backUrl' => url('/themes/' . $slug)]));
+        $this->render(InviteView::build($c, $t, $lang, 'showcase', ['backUrl' => url('/koleksiyon/' . $slug)]));
     }
 
     public function show(string $slug): void

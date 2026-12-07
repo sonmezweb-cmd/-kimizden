@@ -18,7 +18,7 @@ $demoNames = ['tr' => ['İpek', 'Çağrı'], 'en' => ['Elizabeth', 'Alexander'],
       <h1 class="display"><?= e(t('home.title')) ?></h1>
       <p class="lead"><?= e(t('home.lead')) ?></p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="<?= e(url('/themes')) ?>"><?= e(t('home.cta_themes')) ?></a>
+        <a class="btn btn-primary" href="<?= e(url('/koleksiyon')) ?>"><?= e(t('home.cta_themes')) ?></a>
         <a class="btn btn-ghost" href="<?= e(url('/how-it-works')) ?>"><?= e(t('nav.how')) ?></a>
       </div>
     </div>
@@ -53,7 +53,7 @@ $demoNames = ['tr' => ['İpek', 'Çağrı'], 'en' => ['Elizabeth', 'Alexander'],
   <div class="wrap">
     <div class="section-head">
       <h2 class="h2"><?= e(t('home.collection')) ?></h2>
-      <a href="<?= e(url('/themes')) ?>"><?= e(t('home.all_themes')) ?></a>
+      <a href="<?= e(url('/koleksiyon')) ?>"><?= e(t('home.all_themes')) ?></a>
     </div>
     <?= View::partial('site/_theme_grid', ['themes' => $themes]) ?>
   </div>

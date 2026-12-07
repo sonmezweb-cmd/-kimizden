@@ -96,11 +96,11 @@ $admin->post('/admin/themes/' . $theme['id'], ['action' => 'save', 'is_active' =
     'name' => ['tr' => 'Zeytin Varak', 'en' => 'Olive Leaf', 'ru' => 'Оливковая ветвь'], 'desc' => json_decode($theme['description_json'], true)], '/admin/themes/' . $theme['id']);
 check('Tema kaydı (aktif, ses %55)', (int)DB::val('SELECT sound_volume FROM themes WHERE id = ?', [$theme['id']]) === 55);
 $pub = new Client($BASE);
-$pub->get('/themes/zeytin-varak');
+$pub->get('/koleksiyon/zeytin-varak');
 check('Katalog tema sayfasında fiyat görünür', str_contains($pub->body, '2.750,50') || str_contains($pub->body, '2.750,5'), 'fiyat yok');
 $pub->get('/preview/zeytin-varak');
 check('Canlı önizleme motoru açılır (zarf + gerçek HTML isim)', $pub->code === 200 && str_contains($pub->body, 'id="env"') && str_contains($pub->body, 'İpek'));
-check('Katalog ilk açılışta video indirmez (sayfada <video> yok)', !str_contains($pub->get('/themes')->body, '<video'));
+check('Katalog ilk açılışta video indirmez (sayfada <video> yok)', !str_contains($pub->get('/koleksiyon')->body, '<video'));
 $pub->get('/en/preview/zeytin-varak');
 check('EN önizlemede İngilizce örnek çift', str_contains($pub->body, 'Elizabeth'));
 
@@ -123,7 +123,7 @@ $email = "cift$sfx@example.test";
 $cust->post('/register', ['name' => 'İpek Yılmaz', 'email' => $email, 'phone' => '+90 555 000 0000', 'password' => 'CiftParola2026!', 'accept' => '1'], '/register');
 check('Müşteri hesabı oluşturuldu', (bool)DB::val('SELECT 1 FROM users WHERE email = ?', [$email]));
 $ozel = (int)DB::val("SELECT id FROM packages WHERE code = 'ozel'");
-$cust->post('/order/start', ['theme_id' => $theme['id'], 'package_id' => $ozel], '/themes/zeytin-varak');
+$cust->post('/order/start', ['theme_id' => $theme['id'], 'package_id' => $ozel], '/koleksiyon/zeytin-varak');
 $cust->get('/order/new');
 $loc = $cust->location();
 preg_match('#/checkout/([A-Z0-9]+)#', $loc, $m);
@@ -289,7 +289,7 @@ check('Geçersiz imza reddedilir (OK değil)', $cb($OID, 'success', '280000', '0
 $cust2 = $cust;
 $mk = function (string $mode) use ($admin, $cust, $theme, $ozel, $MID) {
     $admin->post('/admin/settings/payments', ['merchant_id' => $MID, 'merchant_key' => '', 'merchant_salt' => '', 'enabled' => '1', 'mode' => $mode], '/admin/settings/payments');
-    $cust->post('/order/start', ['theme_id' => $theme['id'], 'package_id' => $ozel], '/themes/zeytin-varak');
+    $cust->post('/order/start', ['theme_id' => $theme['id'], 'package_id' => $ozel], '/koleksiyon/zeytin-varak');
     $cust->get('/order/new');
     preg_match('#/checkout/([A-Z0-9]+)#', $cust->location(), $m);
     $no = $m[1];
@@ -337,7 +337,7 @@ check('Sahibi kendi fotoğrafını görür', $cust->get('/m/' . $mkey2 . '/s')->
 check('Canlı sürümdeki kapak fotoğrafı misafire açık', (new Client($BASE))->get('/m/' . $mkey . '/m')->code === 200);
 check('Müşteri yönetim paneline giremez (403)', $cust->get('/admin')->code === 403);
 check('Tasarımcı atanmamış siparişe erişemez', $des->get('/panel/orders/' . $no2)->code === 404);
-check('CSRF jetonu olmadan POST reddedilir (419)', $cust->req('POST', '/panel/orders/' . $NO . '/form/names', ['names_first' => 'X'])->code === 419);
+check('CSRF jetonu olmadan POST reddedilir (403, oturum mesajıyla)', ($rq = $cust->req('POST', '/panel/orders/' . $NO . '/form/names', ['names_first' => 'X']))->code === 403 && str_contains($rq->body, 'Oturum'));
 // eşzamanlı düzenleme
 $cust->get('/panel/orders/' . $NO . '/form/names'); preg_match('/name="_v" value="(\d+)"/', $cust->body, $m); $vC = $m[1];
 $des->get('/panel/orders/' . $NO . '/form/names'); preg_match('/name="_v" value="(\d+)"/', $des->body, $m); $vD = $m[1];
