@@ -19,7 +19,11 @@ $s = $order['snapshot'];
       <?php foreach ($s['addons'] as $a): ?><dt><?= e(t('theme.addons')) ?></dt><dd><?= e(loc($a['name'])) ?> · <?= e(Fmt::money($a['price_minor'], $s['currency'])) ?></dd><?php endforeach; ?>
       <dt><?= e(t('checkout.total')) ?></dt><dd><strong><?= e(Fmt::money((int)$order['total_minor'], $order['currency'])) ?></strong> <span class="muted small">(<?= e(t('admin.snapshot_at', ['d' => $s['priced_at'] ?? ''])) ?>)</span></dd>
       <dt><?= e(t('pkg.revisions_label')) ?></dt><dd><?= e(t('designer.rev_left', ['n' => max(0, (int)$order['revisions_allowed'] - $revUsed), 'total' => (int)$order['revisions_allowed']])) ?></dd>
-      <dt><?= e(t('share.link')) ?></dt><dd><a href="<?= e(url_raw('/i/' . $inv['slug'])) ?>" target="_blank" rel="noopener"><?= e(url_raw('/i/' . $inv['slug'])) ?></a></dd>
+      <dt><?= e(t('share.link')) ?></dt><dd><a href="<?= e(url_raw('/i/' . $inv['slug'])) ?>" target="_blank" rel="noopener"><?= e(url_raw('/i/' . $inv['slug'])) ?></a>
+        <?php $custDigits = preg_replace('/\D/', '', (string)$order['user_phone']); if (strlen($custDigits) === 10 && $custDigits[0] === '5') $custDigits = '90' . $custDigits; elseif (strlen($custDigits) === 11 && $custDigits[0] === '0') $custDigits = '9' . $custDigits; ?>
+        <?php if ($order['publish_status'] === 'published'): ?>
+          <br><a class="btn btn-xs" href="https://wa.me/<?= e($custDigits) ?>?text=<?= e(rawurlencode(t('admin.wa_send_message', ['name' => $order['user_name'], 'link' => url_raw('/i/' . $inv['slug'])]))) ?>" target="_blank" rel="noopener"><?= e(t('admin.wa_send')) ?></a>
+        <?php endif; ?></dd>
       <dt><?= e(t('admin.created')) ?></dt><dd><?= e(Fmt::dt($order['created_at'])) ?></dd>
       <dt><?= e(t('status.pay.paid')) ?></dt><dd><?= e(Fmt::dt($order['paid_at'])) ?></dd>
     </dl>

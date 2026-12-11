@@ -48,8 +48,24 @@ $selAddons = array_column($s['addons'] ?? [], 'id');
       <div class="notice"><?= e(t('checkout.not_priced')) ?></div>
       <a class="btn btn-ghost" href="<?= e(url('/preview/' . $s['theme']['slug'])) ?>"><?= e(t('theme.live_preview')) ?></a>
     <?php elseif (!$payEnabled): ?>
-      <div class="notice"><?= e(t('checkout.pay_disabled')) ?></div>
-      <a class="btn btn-ghost" href="<?= e(url('/contact')) ?>"><?= e(t('nav.contact')) ?></a>
+      <?php
+        $waDigits = preg_replace('/\D/', '', (string)\App\Settings::get('company.whatsapp'));
+        $waText = t('checkout.wa_message', [
+            'order' => $order['public_no'], 'theme' => loc($s['theme']['name']),
+            'package' => loc($s['package']['name']), 'total' => Fmt::money($s['total_minor'], $s['currency']),
+        ]);
+      ?>
+      <?php if ($waDigits !== ''): ?>
+        <div class="card pay-wa">
+          <h2 class="h4"><?= e(t('checkout.wa_title')) ?></h2>
+          <p><?= e(t('checkout.wa_note')) ?></p>
+          <a class="btn btn-primary btn-block" href="https://wa.me/<?= e($waDigits) ?>?text=<?= e(rawurlencode($waText)) ?>" target="_blank" rel="noopener"><?= \App\View::partial('partials/icon', ['name' => 'whatsapp']) ?> <?= e(t('checkout.wa_button', ['total' => Fmt::money($s['total_minor'], $s['currency'])])) ?></a>
+          <p class="muted small"><?= e(t('checkout.wa_after')) ?></p>
+        </div>
+      <?php else: ?>
+        <div class="notice"><?= e(t('checkout.pay_disabled')) ?></div>
+        <a class="btn btn-ghost" href="<?= e(url('/contact')) ?>"><?= e(t('nav.contact')) ?></a>
+      <?php endif; ?>
     <?php else: ?>
       <form method="post" action="<?= e(url('/pay/' . $order['public_no'])) ?>" class="pay-form">
         <?= csrf_field() ?>

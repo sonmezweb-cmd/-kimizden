@@ -77,6 +77,7 @@ $company = array_filter([
     <div><?= View::partial('partials/lang', ['cls' => 'lang-foot']) ?></div>
   </div>
 </footer>
+<?= View::partial('partials/wa_float') ?>
 <script src="<?= e(asset('js/app.js')) ?>" defer></script>
 </body>
 </html>

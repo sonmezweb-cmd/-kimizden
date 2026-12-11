@@ -79,7 +79,7 @@ use App\Controllers\AdminController;
 </form>
 
 <?php else: /* legal */ ?>
-<p class="muted"><?= e(t('settings.legal_help')) ?></p>
+<p class="muted"><?= e(t('settings.legal_help')) ?> <?= e(t('legal.help_tokens')) ?></p>
 <form method="post" action="<?= e(url('/admin/settings/legal')) ?>" class="form" data-keep>
   <?= csrf_field() ?>
   <?php foreach (['privacy', 'kvkk', 'terms', 'cookies'] as $k): ?>

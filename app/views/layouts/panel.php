@@ -81,6 +81,7 @@ $active = function (string $p) {
     </details>
   <?php endif; ?>
 </nav>
+<?php if ($role === 'customer'): ?><?= \App\View::partial('partials/wa_float') ?><?php endif; ?>
 <script src="<?= e(asset('js/app.js')) ?>" defer></script>
 </body>
 </html>

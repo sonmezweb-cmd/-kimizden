@@ -83,6 +83,17 @@ final class SiteController
     {
         if (!in_array($key, ['privacy', 'terms', 'kvkk', 'cookies'], true)) abort(404);
         $p = DB::one('SELECT * FROM pages WHERE k = ? AND lang = ?', [$key, I18n::$lang]) ?? DB::one('SELECT * FROM pages WHERE k = ? AND lang = ?', [$key, 'tr']);
+        if ($p) {
+            // Yer tutucular yönetici ayarlarından doldurulur; girilmemiş alan "—" görünür (bilgi uydurulmaz).
+            $g = fn(string $k) => trim((string)\App\Settings::get($k)) !== '' ? trim((string)\App\Settings::get($k)) : '—';
+            $site = (string)(\App\Settings::get('site.name') ?: 'İkimizden');
+            $unvan = trim((string)\App\Settings::get('company.name'));
+            $map = ['{unvan}' => $unvan !== '' ? $unvan : $site, '{adres}' => $g('company.address'), '{eposta}' => $g('company.email'),
+                '{telefon}' => $g('company.phone'), '{vergi}' => $g('company.tax'), '{mersis}' => $g('company.mersis'),
+                '{site}' => rtrim(url_raw('/'), '/')];
+            $p['body'] = strtr((string)$p['body'], $map);
+            $p['title'] = strtr((string)$p['title'], $map);
+        }
         View::show('site/legal', ['title' => $p['title'] ?? t('legal.' . $key), 'page' => $p, 'key' => $key, 'hreflang' => true]);
     }
 

@@ -90,6 +90,11 @@ final class AdminController
             case 'manual_paid':
                 if (in_array($o['payment_status'], ['paid'], true)) { flash('error', t('pay.err.already')); break; }
                 Payments::markManual($o, $admin, str_in('note', 400));
+                // Onaylanmış bir sürüm varsa davetiye hemen yayına alınır; müşteriye bağlantı e-postası gider.
+                $o = Orders::find($no);
+                $inv = Invitations::forOrder((int)$o['id']);
+                $vid = $inv ? (int)DB::val("SELECT id FROM invitation_versions WHERE invitation_id = ? AND status = 'approved' ORDER BY version_no DESC LIMIT 1", [$inv['id']]) : 0;
+                if ($vid && $o['publish_status'] !== 'published') Invitations::publish($o, $vid, $admin, true);
                 break;
             case 'grant_right':
                 DB::update('orders', ['publish_right' => 1, 'updated_at' => DB::now()], 'id = ?', [$o['id']]);

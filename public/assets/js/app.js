@@ -195,3 +195,37 @@
     });
   });
 })();
+
+/* Canlı destek düğmesi: kaydırmayı yaylı gecikmeyle takip eder, aşağı inerken sadeleşir, bir kez selam balonu gösterir. */
+(function () {
+  var box = document.querySelector('[data-wa-float]');
+  if (!box) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var bubble = box.querySelector('[data-wa-bubble]');
+  var store = function (k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } };
+  if (bubble && !store('ikz_wa_seen')) {
+    setTimeout(function () { bubble.hidden = false; store('ikz_wa_seen', '1'); }, 3500);
+    setTimeout(function () { bubble.hidden = true; }, 15000);
+  }
+  var x = box.querySelector('[data-wa-close]');
+  if (x) x.addEventListener('click', function () { bubble.hidden = true; });
+
+  var lastY = window.scrollY, y = 0, v = 0, raf = 0, idle = 0;
+  var tick = function () {
+    // yay: konum hedefe (0) çekilir, hız sönümlenir
+    v += -y * 0.12; v *= 0.78; y += v;
+    if (Math.abs(y) < 0.1 && Math.abs(v) < 0.1) { y = 0; v = 0; raf = 0; }
+    box.style.setProperty('--wa-y', y.toFixed(2) + 'px');
+    if (raf) raf = requestAnimationFrame(tick);
+  };
+  window.addEventListener('scroll', function () {
+    var cy = window.scrollY, d = cy - lastY; lastY = cy;
+    if (!reduce) {
+      v += Math.max(-14, Math.min(14, d * 0.35));   // kaydırma yönünde hafif savrulma
+      if (!raf) raf = requestAnimationFrame(tick);
+    }
+    if (d > 4 && cy > 240) box.classList.add('is-compact');
+    clearTimeout(idle);
+    idle = setTimeout(function () { box.classList.remove('is-compact'); }, 900);
+  }, { passive: true });
+})();

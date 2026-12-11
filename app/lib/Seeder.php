@@ -39,15 +39,15 @@ final class Seeder
         }
 
         $packages = [
-            ['standart', 1, ['tr' => 'Standart', 'en' => 'Standard', 'ru' => 'Стандарт'], 1, 4, 1, 0,
+            ['standart', 1, ['tr' => 'Standart', 'en' => 'Standard', 'ru' => 'Стандарт'], 1, 1, 1, 0,
                 ['tr' => ['Seçtiğiniz temada kişisel davetiye', 'Tek davetiye dili', 'Bir etkinlik ve konum', 'Genel katılım bildirimi (RSVP)', 'QR kod ve WhatsApp paylaşımı'],
                  'en' => ['A personal invitation in your chosen theme', 'One invitation language', 'One event and venue', 'Public RSVP', 'QR code and WhatsApp sharing'],
                  'ru' => ['Персональное приглашение в выбранной теме', 'Один язык приглашения', 'Одно событие и место', 'Общая форма ответа (RSVP)', 'QR-код и отправка в WhatsApp']]],
-            ['ozel', 2, ['tr' => 'Özel', 'en' => 'Signature', 'ru' => 'Особый'], 3, 5, 3, 1,
+            ['ozel', 2, ['tr' => 'Özel', 'en' => 'Signature', 'ru' => 'Особый'], 3, 1, 3, 1,
                 ['tr' => ['Standart paketin tamamı', 'Üç dile kadar davetiye içeriği', 'Birden çok etkinlik ve mekân', 'Aile/kişi bazlı özel davet bağlantıları', 'Fotoğraf galerisi'],
                  'en' => ['Everything in Standard', 'Invitation content in up to three languages', 'Multiple events and venues', 'Private links per family or guest', 'Photo gallery'],
                  'ru' => ['Всё из пакета «Стандарт»', 'Содержание приглашения на трёх языках', 'Несколько событий и мест', 'Личные ссылки для семей и гостей', 'Фотогалерея']]],
-            ['atolye', 3, ['tr' => 'Atölye', 'en' => 'Atelier', 'ru' => 'Ателье'], 6, 10, 3, 1,
+            ['atolye', 3, ['tr' => 'Atölye', 'en' => 'Atelier', 'ru' => 'Ателье'], 6, 1, 3, 1,
                 ['tr' => ['Özel paketin tamamı', 'Tasarımcıyla birebir çalışma', 'Tema renk ve tipografi uyarlaması', 'Öncelikli destek'],
                  'en' => ['Everything in Signature', 'One-to-one work with a designer', 'Theme colour and typography adjustments', 'Priority support'],
                  'ru' => ['Всё из пакета «Особый»', 'Индивидуальная работа с дизайнером', 'Настройка цветов и шрифтов темы', 'Приоритетная поддержка']]],
