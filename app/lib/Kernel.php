@@ -35,6 +35,7 @@ final class Kernel
 
         $r = new Router();
         self::routes($r);
+        if ($method === 'GET' && $path !== '/cron/blog') Blog::scheduleAfterResponse();
         try {
             $r->dispatch($method, $path);
         } finally {
@@ -65,6 +66,9 @@ final class Kernel
         $r->get('/contact', 'Controllers\SiteController@contact');
         $r->post('/contact', 'Controllers\SiteController@contactSubmit');
         $r->get('/legal/{key}', 'Controllers\SiteController@legal');
+        $r->get('/blog', 'Controllers\BlogController@index');
+        $r->get('/blog/{slug}', 'Controllers\BlogController@show');
+        $r->get('/cron/blog', 'Controllers\BlogController@cron', ['no_csrf' => true]);
         $r->get('/sitemap.xml', 'Controllers\SiteController@sitemap');
         $r->get('/robots.txt', 'Controllers\SiteController@robots');
 
@@ -123,6 +127,10 @@ final class Kernel
         $r->get('/admin/orders', 'Controllers\AdminController@orders', ['auth' => ['admin']]);
         $r->get('/admin/orders/{no}', 'Controllers\AdminController@order', ['auth' => ['admin']]);
         $r->post('/admin/orders/{no}', 'Controllers\AdminController@orderAction', ['auth' => ['admin']]);
+        $r->get('/admin/blog', 'Controllers\AdminBlogController@index', ['auth' => ['admin']]);
+        $r->post('/admin/blog', 'Controllers\AdminBlogController@action', ['auth' => ['admin']]);
+        $r->get('/admin/blog/{id}', 'Controllers\AdminBlogController@edit', ['auth' => ['admin']]);
+        $r->post('/admin/blog/{id}', 'Controllers\AdminBlogController@save', ['auth' => ['admin']]);
         $r->get('/admin/users', 'Controllers\AdminController@users', ['auth' => ['admin']]);
         $r->post('/admin/users', 'Controllers\AdminController@usersSave', ['auth' => ['admin']]);
         $r->get('/admin/packages', 'Controllers\AdminController@packages', ['auth' => ['admin']]);

@@ -11,14 +11,15 @@ $path = current_path();
 <?php if (!empty($description)): ?><meta name="description" content="<?= e($description) ?>"><?php endif; ?>
 <?php if (!empty($robots)): ?><meta name="robots" content="<?= e($robots) ?>"><?php endif; ?>
 <?php if (!empty($hreflang)): ?>
-<link rel="canonical" href="<?= e(url($path)) ?>">
-<?php foreach (I18n::LANGS as $l): ?><link rel="alternate" hreflang="<?= $l ?>" href="<?= e(url($path, $l)) ?>">
+<?php $altLangs = $altLangs ?? I18n::LANGS; ?>
+<link rel="canonical" href="<?= e($canonical ?? url($path)) ?>">
+<?php foreach ($altLangs as $l): ?><link rel="alternate" hreflang="<?= $l ?>" href="<?= e(url($path, $l)) ?>">
 <?php endforeach; ?><link rel="alternate" hreflang="x-default" href="<?= e(url($path, 'tr')) ?>">
-<meta property="og:type" content="website">
+<meta property="og:type" content="<?= e($ogType ?? 'website') ?>">
 <meta property="og:site_name" content="<?= e($siteName) ?>">
 <meta property="og:title" content="<?= e($title ?? $siteName) ?>">
 <?php if (!empty($description)): ?><meta property="og:description" content="<?= e($description) ?>"><?php endif; ?>
-<meta property="og:url" content="<?= e(url($path)) ?>">
+<meta property="og:url" content="<?= e($canonical ?? url($path)) ?>">
 <meta property="og:locale" content="<?= e(I18n::locale()) ?>">
 <meta property="og:image" content="<?= e($ogImage ?? (\App\App::baseUrl() . '/assets/img/logo-720.png')) ?>">
 <?php endif; ?>
@@ -31,3 +32,5 @@ $path = current_path();
 <?php foreach (($extraCss ?? []) as $css): ?><link rel="stylesheet" href="<?= e(asset($css)) ?>">
 <?php endforeach; ?>
 <script src="<?= e(asset('js/boot.js')) ?>"></script>
+<?php if (!empty($jsonLd)): ?><script type="application/ld+json"><?= json_encode($jsonLd, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?></script>
+<?php endif; ?>

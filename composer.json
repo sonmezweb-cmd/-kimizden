@@ -6,7 +6,9 @@
   "require": {
     "php": ">=8.2",
     "phpmailer/phpmailer": "^6.9",
-    "chillerlan/php-qrcode": "^5.0"
+    "chillerlan/php-qrcode": "^5.0",
+    "anthropic-ai/sdk": "^1.20",
+    "guzzlehttp/guzzle": "^7"
   },
   "config": { "vendor-dir": "vendor", "optimize-autoloader": true, "platform": {"php": "8.2.0"} }
 }

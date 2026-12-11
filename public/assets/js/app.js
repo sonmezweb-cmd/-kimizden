@@ -229,3 +229,13 @@
     idle = setTimeout(function () { box.classList.remove('is-compact'); }, 900);
   }, { passive: true });
 })();
+
+/* Uzun süren işlemler: gönderilince düğmeyi kilitle ve bekleme metnini göster */
+(function () {
+  document.querySelectorAll('form[data-busy]').forEach(function (f) {
+    f.addEventListener('submit', function () {
+      var b = f.querySelector('button'); if (!b) return;
+      setTimeout(function () { b.disabled = true; b.textContent = f.getAttribute('data-busy') || '…'; }, 0);
+    });
+  });
+})();

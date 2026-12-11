@@ -18,5 +18,7 @@ grep -q "Kurulum tamamlandı" /tmp/ikz-install2.html && echo "Kurulum: tamam"
 # Ürün kataloğu dışında hiçbir müşteri/sipariş kaydı olmamalı
 echo "Kurulum sonrası kayıt sayıları (users/orders/themes/packages):"
 mysql -uiki -pikipass -h127.0.0.1 ikimizden -N -e "SELECT (SELECT COUNT(*) FROM users),(SELECT COUNT(*) FROM orders),(SELECT COUNT(*) FROM themes),(SELECT COUNT(*) FROM packages)"
-sed -i "s/'debug' => false,/'debug' => false,\n  'paytr_token_url' => 'http:\/\/127.0.0.1:8090\/', \/\/ YALNIZ YEREL TEST/" storage/config.php
+sed -i "s/'debug' => false,/'debug' => false,\n  'paytr_token_url' => 'http:\/\/127.0.0.1:8090\/', \/\/ YALNIZ YEREL TEST\n  'anthropic_base_url' => 'http:\/\/127.0.0.1:8091', \/\/ YALNIZ YEREL TEST/" storage/config.php
+sleep 3 # opcache zaman damgası doğrulaması
 php tests/acceptance.php "$BASE" "${1:-tests/_out/acceptance.json}"
+php tests/blog.php "$BASE"

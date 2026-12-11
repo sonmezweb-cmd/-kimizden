@@ -12,6 +12,7 @@ if ($role === 'admin') {
         ['/admin/users', 'admin.users', 'users', false],
         ['/admin/packages', 'admin.packages', 'package', true],
         ['/admin/themes', 'admin.themes', 'theme', true],
+        ['/admin/blog', 'admin.blog', 'log', true],
         ['/admin/translations', 'admin.translations', 'globe', false],
         ['/admin/emails', 'admin.emails', 'mail', false],
         ['/admin/settings/general', 'admin.settings', 'settings', true],

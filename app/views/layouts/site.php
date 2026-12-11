@@ -22,6 +22,7 @@ $company = array_filter([
       <a href="<?= e(url('/packages')) ?>" <?= is_active_path('/packages') ? 'aria-current="page"' : '' ?>><?= e(t('nav.packages')) ?></a>
       <a href="<?= e(url('/how-it-works')) ?>" <?= is_active_path('/how-it-works') ? 'aria-current="page"' : '' ?>><?= e(t('nav.how')) ?></a>
       <a href="<?= e(url('/faq')) ?>" <?= is_active_path('/faq') ? 'aria-current="page"' : '' ?>><?= e(t('nav.faq')) ?></a>
+      <a href="<?= e(url('/blog')) ?>" <?= is_active_path('/blog') ? 'aria-current="page"' : '' ?>><?= e(t('nav.blog')) ?></a>
       <a href="<?= e(url('/contact')) ?>" <?= is_active_path('/contact') ? 'aria-current="page"' : '' ?>><?= e(t('nav.contact')) ?></a>
     </nav>
     <div class="site-tools">

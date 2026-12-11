@@ -112,6 +112,14 @@ final class SiteController
                 echo "</url>\n";
             }
         }
+        try {
+            echo '<url><loc>' . e(url('/blog', 'tr')) . "</loc></url>\n";
+            foreach (\App\DB::all("SELECT slug, lang, updated_at FROM blog_posts WHERE status = 'published' ORDER BY published_at DESC") as $b) {
+                echo '<url><loc>' . e(url('/blog/' . $b['slug'], $b['lang'])) . '</loc><lastmod>' . substr((string)$b['updated_at'], 0, 10) . "</lastmod></url>\n";
+            }
+        } catch (\Throwable) {
+            // blog tablosu henüz yoksa (güncelleme uygulanmadan) atla
+        }
         echo '</urlset>';
     }
 
@@ -120,7 +128,7 @@ final class SiteController
         header('Content-Type: text/plain; charset=utf-8');
         $b = \App\App::basePath();
         echo "User-agent: *\n";
-        foreach (['/panel', '/admin', '/designer', '/checkout', '/pay', '/i/', '/p/', '/m/', '/install', '/login', '/register', '/forgot', '/reset'] as $p) {
+        foreach (['/panel', '/admin', '/designer', '/checkout', '/pay', '/i/', '/p/', '/m/', '/install', '/login', '/register', '/forgot', '/reset', '/cron'] as $p) {
             echo "Disallow: $b$p\n";
             foreach (['en', 'ru'] as $l) echo "Disallow: $b/$l$p\n";
         }

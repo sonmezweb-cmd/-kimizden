@@ -42,6 +42,13 @@ final class Fmt
         return self::fmt($pattern, $lang, $tz)->format(new DateTimeImmutable($utc));
     }
 
+    /** Blog vb. için gün ay yıl: 11 Aralık 2026 */
+    public static function date(string $utc, ?string $lang = null, string $tz = 'Europe/Istanbul'): string
+    {
+        $lang = $lang ?? I18n::$lang;
+        return self::fmt('d MMMM y', $lang, $tz)->format(new DateTimeImmutable($utc, new \DateTimeZone('UTC')));
+    }
+
     /** Kapak için kısa tarih: 12.06.2027 benzeri yerel biçim */
     public static function dateCover(string $utc, string $tz, ?string $lang = null): string
     {
