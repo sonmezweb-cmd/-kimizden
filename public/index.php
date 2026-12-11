@@ -5,12 +5,14 @@ declare(strict_types=1);
  * İkimizden — ön denetleyici (web kökü).
  * Uygulama klasörü (app/, storage/, vendor/) web kökünün DIŞINDADIR ve şu sırayla aranır:
  *   1) bu klasördeki app-path.php dosyasının döndürdüğü yol:  <?php return '/home/kullanici/ikimizden';
- *   2) bir üst klasör (geliştirme düzeni: public/ ile app/ kardeş)
- *   3) bir üst klasördeki ikimizden/   (public_html/ + ikimizden/)
- *   4) iki üst klasördeki ikimizden/   (public_html/ikimizden/ alt dizin kurulumu)
+ *   2) bu klasördeki uygulama/  (tek klasöre açılan kurulum; .htaccess ile dışarıya kapalı)
+ *   3) bir üst klasör (geliştirme düzeni: public/ ile app/ kardeş)
+ *   4) bir üst klasördeki ikimizden/   (public_html/ + ikimizden/)
+ *   5) iki üst klasördeki ikimizden/   (public_html/ikimizden/ alt dizin kurulumu)
  */
 $candidates = [];
 if (is_file(__DIR__ . '/app-path.php')) $candidates[] = (string)(require __DIR__ . '/app-path.php');
+$candidates[] = __DIR__ . '/uygulama';
 $candidates[] = dirname(__DIR__);
 $candidates[] = dirname(__DIR__) . '/ikimizden';
 $candidates[] = dirname(__DIR__, 2) . '/ikimizden';

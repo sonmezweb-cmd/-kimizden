@@ -4,6 +4,8 @@ DirectoryIndex index.php
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # Tek klasör kurulumunda uygulama/ (kod, yapılandırma, yüklemeler) dışarıdan asla açılmaz
+  RewriteRule ^uygulama(/|$) - [F,L]
   # Yalnız gerçek DOSYALAR doğrudan sunulur. Klasör adresleri (ör. /themes) uygulamaya gider;
   # böylece "301 → 403 Forbidden" klasör yönlendirmesi oluşmaz.
   RewriteCond %{REQUEST_FILENAME} -f

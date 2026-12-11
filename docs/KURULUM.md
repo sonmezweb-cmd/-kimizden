@@ -69,6 +69,18 @@ Yapılandırma (`storage/config.php`), loglar, yedekler ve müşteri fotoğrafla
 
 `.htaccess` alt dizinde değişiklik gerektirmeden çalışır. Bağlantılar, statik dosyalar, ödeme dönüşleri, PayTR bildirim adresi ve QR bağlantıları kurulumda girdiğiniz **temel URL**'den üretilir (ör. `https://alanadi.com/ikimizden`).
 
+### D) Tek klasöre açılan paket (eklenti alan adı, ör. /home/KULLANICI/ikimizden.tr)
+
+`ikimizden-tek-klasor-<sürüm>.zip`, alan adının belge kökü olan klasöre olduğu gibi açılır:
+
+```
+/home/KULLANICI/ikimizden.tr/
+├── index.php, .htaccess, assets/, themes/
+└── uygulama/        ← app, vendor, storage, database (dışarıya kapalı: kendi .htaccess'i + ana .htaccess kuralı)
+```
+
+`index.php` `uygulama/` klasörünü kendiliğinden bulur. Temel URL: `https://ikimizden.tr`.
+
 ### C) Alt alan adı (https://davetiye.alanadi.com)
 
 cPanel → Domains bölümünde alt alan adının belge kökünü (ör. `/home/KULLANICI/davetiye_public`) gösterin; ZIP'teki `public_html/` içeriğini oraya, `ikimizden/` klasörünü belge kökünün dışına koyun ve `app-path.php` ile yolunu bildirin.
